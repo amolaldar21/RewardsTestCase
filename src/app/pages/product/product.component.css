@@ -43,13 +43,7 @@ details{
  box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
 
 }
-.catgoryHeader{
-  /* display: inline-block;
-  font-weight: 600;
-  background-color: lightgray;
-  border-radius: 7px;
-  width: 100%; */
-}
+
 .producList{
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -66,10 +60,7 @@ details{
   position: relative;
   height: 200px;
   width: 100%;
-  
-  /* background-image: url('/assets/productV1.jpg');
-  background-size: cover;   
-  background-position: center; */
+
   img{
     height: 100%;
     object-fit: cover;
@@ -172,3 +163,51 @@ details{
   border-radius: 7px;
   color: #ffffff;
 }
+/* Full height, right-side modal */
+.modal.modal-right .modal-dialog {
+  position: fixed;
+  margin: 0;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 320px; /* adjust width as needed */
+  max-width: 90%;
+  transform: translateX(100%);
+  transition: transform 0.3s ease-out;
+}
+
+.modal.modal-right.show .modal-dialog {
+  transform: translateX(0);
+}
+
+.modal.modal-right .modal-content {
+  height: 100%;
+  border-radius: 0;
+  border: none;
+}
+
+.modal.modal-right .modal-header {
+  border-bottom: 1px solid #ddd;
+}
+
+.modal.modal-right .modal-body {
+  overflow-y: auto;
+  padding: 20px;
+}
+.searchText{
+  font-weight: 600 !important;
+}
+ @media screen and (max-width: 1024px) {
+    .producList {
+     
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+  }
+ @media screen and (max-width: 576px) {
+    .producList {
+     
+      grid-template-columns: repeat(1, 1fr);
+    }
+    
+  }

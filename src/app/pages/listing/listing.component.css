@@ -10,7 +10,7 @@
 }
 
 .mainSection {
-  padding: 50px 0px 0px 100px;
+  padding: 50px 100px 50px 100px;
   flex: 1;
 background-color: rgba(220, 226, 241, 0.462);
   /* background-color: rgba(135, 206, 250, 0.513); */
@@ -140,3 +140,13 @@ details{
     background-color: lightgray;
     top: 0;
   }
+@media screen and (max-width: 768px) {
+  .mainSection{
+   padding: 20px 50px 2px 50px;
+  }
+  .navContainer{
+padding: 0px 50px;
+  }
+  
+}
+ 

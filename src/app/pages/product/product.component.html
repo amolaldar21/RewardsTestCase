@@ -1,10 +1,10 @@
 <section class="col-md-12 mainSection">
   <div class="row">
     <div class="col-md-12">
-      <h3>Search</h3>
+      <h3 class="searchText">Search</h3>
       <div class="searchBox">
         <i class="bi bi-search searchIcon"></i>
-        <input type="text" placeholder="Search" />
+        <input type="text" placeholder="Search" [(ngModel)]="searchTerm" (input)="filterList()"/>
       </div>
     </div>
   </div>
@@ -84,9 +84,9 @@
     </div>
   </div>
 
- 
+
   <div
-    class="modal fade"
+    class="modal fade modal-right"
     id="sortModal"
     tabindex="-1"
     aria-labelledby="sortModalLabel"
@@ -103,15 +103,35 @@
             aria-label="Close"
           ></button>
         </div>
+
         <div class="modal-body">
-          <div>Sort</div>
-          <div>
-            <button class="btn" >A – Z</button>
-          <button class="btn" >Z – A</button>
+          <p class="fw-bold mb-3">Sort </p>
+
+          <div class="d-flex flex-column gap-2">
+            <button
+              class="btn"
+              style="width: 100px;"
+              [ngClass]="{
+                'sortBtn': sortOrder === 'asc',
+                'btn-outline-primary': sortOrder !== 'asc'
+              }"
+              (click)="setSort('asc')"
+            >
+              A – Z
+            </button>
+            <button
+              class="btn"
+              style="width: 100px;"
+              [ngClass]="{
+                'sortBtn': sortOrder === 'desc',
+                'btn-outline-primary': sortOrder !== 'desc'
+              }"
+              (click)="setSort('desc')"
+            >
+              Z – A
+            </button>
           </div>
-          
         </div>
-        
       </div>
     </div>
   </div>

@@ -3,23 +3,27 @@ import { CategoryService } from '../../services/category.service';
 import { Product } from '../../interface/product';
 import { CommonModule } from '@angular/common';
 import { Category } from '../../interface/category';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-product',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule,FormsModule],
   templateUrl: './product.component.html',
   styleUrl: './product.component.css'
 })
 export class ProductComponent {
+  searchTerm: string = '';
+
    appliedFilters: string[] = ['e-Voucher', 'Electronics'];
   productList!: Product[] ;
    categories!: Category[] ;
   categoryService = inject(CategoryService);
-
+ sortOrder: 'asc' | 'desc' = 'asc';
   constructor() {
     this.categories = this.categoryService.getAllCategories();
        this.productList = this.categoryService.getAllProduct();
+        this.applySort();
   }
 
     getCategories(parentId?: number): Category[] {
@@ -33,8 +37,21 @@ removeFilter(filter:string){
 clearAllFilters(){
   this.appliedFilters=[]
 }
-applySort(){
+  applySort() {
+    if (this.sortOrder === 'asc') {
+      this.productList.sort((a, b) => a.name.localeCompare(b.name));
+    } else {
+      this.productList.sort((a, b) => b.name.localeCompare(a.name));
+    }
+  }
+  setSort(order: 'asc' | 'desc') {
+    this.sortOrder = order;
+    this.applySort();
+  }
+  filterList() {
+    this.productList=this.productList.filter(p=>p.name?.toLowerCase().includes(this.searchTerm.toLowerCase()))
+  }
   
 }
 
-}
+

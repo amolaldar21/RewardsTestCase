@@ -6,3 +6,8 @@ img{
   padding: 10px 100px;
   background-color: rgba(220, 226, 241, 0.462);
 }
+@media screen and (max-width: 768px){
+    .footerSection {
+    padding: 10px 50px;
+  }
+}
