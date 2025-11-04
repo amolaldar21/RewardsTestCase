@@ -1,0 +1,118 @@
+<section class="col-md-12 mainSection">
+  <div class="row">
+    <div class="col-md-12">
+      <h3>Search</h3>
+      <div class="searchBox">
+        <i class="bi bi-search searchIcon"></i>
+        <input type="text" placeholder="Search" />
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12">
+      <div class="filterList">
+        <p>Applied Filters:</p>
+
+        <div class="appliedFilter">
+          <div class="fliterItem" *ngFor="let filter of appliedFilters">
+            <span>{{ filter }} </span>
+            <i class="bi bi-x-lg closeIcon" (click)="removeFilter(filter)"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-4 leftSidenav">
+      <h3>Categories</h3>
+
+      @for (mainCategory of getCategories(); track mainCategory.id) {
+      <details>
+        <summary>
+          <span class="catgoryHeader">{{ mainCategory.category }}</span>
+        </summary>
+        <div>
+          <ul>
+            @for (subCategories of getCategories(mainCategory.id); track
+            subCategories.id) {
+            <li>{{ subCategories.category }}</li>
+            }
+          </ul>
+        </div>
+      </details>
+      }
+    </div>
+    <div class="col-md-8">
+      <div class="row">
+        <div class="col-md-12 searchResult">
+          <p>{{ productList.length }} results found</p>
+          <button
+            class="btn sortBtn"
+            data-bs-toggle="modal"
+            data-bs-target="#sortModal"
+          >
+            Sort
+          </button>
+        </div>
+      </div>
+
+      <div class="row producList">
+        <div class="card" *ngFor="let product of productList">
+          <div class="imgClass">
+            <img src="{{ product.display_img_url }}" alt="productV1" />
+            @if(product.quantity===0) {
+            <div class="outOffStock">(out of stock)</div>
+            } @else if (product.quantity <= product.low_quantity) {
+            <div class="onDemand">
+              <p class="onDemantText">ON High Demand</p>
+              <p>(Only {{ product.quantity }} rewards left)</p>
+            </div>
+            }
+          </div>
+
+          <div class="productDetails">
+            <h5 class="p-0">{{ product.name }}</h5>
+            <p class="p-0">{{ product.points }} Points</p>
+            <!-- <hr class="divider" /> -->
+            <p class="p-0">
+              <span class="validText">valid until</span>
+              <span>{{ product.valid_until | date : "shortDate" }}</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+ 
+  <div
+    class="modal fade"
+    id="sortModal"
+    tabindex="-1"
+    aria-labelledby="sortModalLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="sortModalLabel">Sort Products</h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="modal-body">
+          <div>Sort</div>
+          <div>
+            <button class="btn" >A – Z</button>
+          <button class="btn" >Z – A</button>
+          </div>
+          
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</section>

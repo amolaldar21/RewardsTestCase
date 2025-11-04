@@ -1,0 +1,142 @@
+.mainContainer {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.navContainer {
+  background-color: red;
+  padding: 0px 100px;
+}
+
+.mainSection {
+  padding: 50px 0px 0px 100px;
+  flex: 1;
+background-color: rgba(220, 226, 241, 0.462);
+  /* background-color: rgba(135, 206, 250, 0.513); */
+  overflow-y: auto;
+}
+
+img {
+  height: 50px;
+}
+
+
+.filterList {
+  display: flex;
+  gap: 5px;
+  justify-content: start;
+  align-items: center;
+  p {
+    margin: 0;
+    font-weight: 600;
+    color: #000000;
+  }
+}
+.appliedFilter {
+  display: flex;
+  gap: 15px;
+}
+p{
+  padding: 0;
+}
+.fliterItem {
+  display: inline-block;
+  background-color: rgba(213, 209, 209, 0.349);
+  border-radius: 5px;
+  padding: 5px 15px;
+}
+.leftSidenav{
+  background-color: #ffffff;
+  height: max-content;
+  padding: 30px 20px 50px ;
+ border-radius: 10px;
+}
+details{
+  width: 100%;
+  border: 1px solid lightgray;
+  padding: 5px;
+ box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+
+}
+.catgoryHeader{
+  /* display: inline-block;
+  font-weight: 600;
+  background-color: lightgray;
+  border-radius: 7px;
+  width: 100%; */
+}
+.producList{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.card{
+  position: relative;
+  padding: 0px;
+  border-radius: 10px;  
+  padding-top: 5px;
+  
+  background-color: #ffffff;
+.imgClass {
+  position: relative;
+  height: 200px;
+  width: 100%;
+  
+  /* background-image: url('/assets/productV1.jpg');
+  background-size: cover;   
+  background-position: center; */
+  img{
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+    border-radius: 10px 10px 0 0;
+  }
+}
+
+}
+  .productDetails{
+   position: relative;
+    width: 100%;
+    border-top: 1px solid rgba(181, 181, 244, 0.816);
+    border-radius: 10px 10px 0px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    /* gap: 30px; */
+  }
+
+  .outOffStock{
+    position: absolute;
+    background-color: rgba(255, 253, 253, 0.721);
+    color: #363535;
+    bottom: 5px;
+    left: 10px;
+    border-radius: 25px;
+    padding: 5px 15px;
+  }
+  .onDemand{
+    position: absolute;
+      background-color: rgba(255, 253, 253, 0.721);
+    color: #363535;
+
+    bottom: 5px;
+    left: 10px;
+    border-radius: 10px;
+    padding: 5px 15px;
+  }
+  .onDemantText{
+    color: rgba(231, 161, 30, 0.954);
+    font-size: 20px;
+  }
+  .validText{
+    color: #b2b2b0;
+  }
+  .divider{
+    position: absolute;
+    width: 90%;
+    height: 2px;
+    background-color: lightgray;
+    top: 0;
+  }

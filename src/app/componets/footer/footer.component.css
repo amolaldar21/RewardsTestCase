@@ -1,0 +1,8 @@
+img{
+    height: 50px;
+}
+.footerSection {
+    border-top: 1px solid rgb(54, 118, 198);
+  padding: 10px 100px;
+  background-color: rgba(220, 226, 241, 0.462);
+}

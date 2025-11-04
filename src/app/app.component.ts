@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { ListingComponent } from './pages/listing/listing.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet],
+  imports: [RouterOutlet,ListingComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
